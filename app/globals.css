@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* next/font exposes --nf-*; Tailwind font-* utilities map onto them */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-didone: var(--nf-didone);
+  --font-script: var(--nf-script);
+  --font-label: var(--nf-label);
+  --font-garamond: var(--nf-garamond);
+  --font-grotesk: var(--nf-grotesk);
+  --font-italiana: var(--nf-italiana);
+  --font-hanken: var(--nf-hanken);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f4f1ec;
+  --foreground: #1b1917;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #c8a46a;
+  color: #1b1917;
+}
+
+/* ---------- Motion primitives ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1.1s cubic-bezier(0.2, 0.7, 0.1, 1),
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.split {
+  display: inline-block;
+}
+.split-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for didone ascenders and script swashes */
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+.split-char {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.1, 1);
+}
+.split.is-in .split-char {
+  transform: none;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.anim-fade {
+  animation: fade-in 1.6s ease both;
+}
+.anim-rise {
+  animation: rise-in 1.6s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+.anim-zoom {
+  animation: slow-zoom 3.2s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .split-char {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .spin-slow,
+  .anim-fade,
+  .anim-rise,
+  .anim-zoom {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

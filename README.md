@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurelle
 
-## Getting Started
+A premium jewelry storefront for a generic (not real) brand, part of the Pura workspace. Static Next.js site:
+homepage, shop with filters, four category pages and 150 product pages. The bag works but checkout is not built yet.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # catalogue, filters and bag logic
+npm run build      # every page should come out static (○)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What it is |
+|---|---|
+| `app/page.tsx` | Homepage (the "Ghosted Wordmark" direction) |
+| `app/shop/`, `app/products/[slug]/` | Shop, category and product pages |
+| `components/` | Header, footer, bag drawer, product card, shop filters, buy box |
+| `lib/products.ts` | The only reader of the catalogue: queries, filters, sorting, labels |
+| `lib/bag.ts` | Pure bag logic (stored in the browser's localStorage) |
+| `data/products.json` | 150 products, generated, do not edit by hand |
+| `data/image-prompts.json` | The Runway prompt behind each product photo |
+| `public/products/<slug>.jpg` | Product photos, 1600×2000 |
+| `design/studies/` | The two homepage directions that were not picked (not built or routed) |
+| `docs/superpowers/` | Design and build plan for the shop |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Changing the catalogue
 
-## Learn More
+Products are written in `scripts/build-catalog.mjs` as designs, each offered in one or more metals. Every metal
+version is its own product with its own photo. After editing it:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run catalog                     # regenerates data/*.json
+npm test
+node scripts/check-photos.mjs       # lists any product without a photo
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A new product needs a photo: generate its prompt from `data/image-prompts.json` in Runway (Nano Banana 3, 4:5, 2K),
+then `node scripts/import-photo.mjs <slug> "<image url>"`. `node scripts/contact-sheet.mjs <folder>` makes one sheet
+per category to check that the photos still look like one shoot.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Other scripts
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `scripts/shots.mjs <folder> [paths]` screenshots pages at desktop and phone width (dev server on port 3077).
+- `scripts/bag-check.mjs <folder> [products/<slug>]` checks the bag in a headless browser.
