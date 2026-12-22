@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Aurelle mark: a gold ring with a cream gem, on the site's near-black ink -->
+  <rect width="64" height="64" rx="14" fill="#1d1b18"/>
+  <circle cx="32" cy="39" r="14" fill="none" stroke="#d8b46a" stroke-width="4.5"/>
+  <path d="M25.5 10.5h13l5 6.5L32 28.5 20.5 17z" fill="#f3eee6"/>
+  <path d="M20.5 17h23M27.5 17 32 28.5 36.5 17M25.5 10.5 27.5 17M38.5 10.5 36.5 17" fill="none" stroke="#c9b48a" stroke-width="1" stroke-linejoin="round"/>
+</svg>

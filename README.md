@@ -46,3 +46,5 @@ per category to check that the photos still look like one shoot.
 
 - `scripts/shots.mjs <folder> [paths]` screenshots pages at desktop and phone width (dev server on port 3077).
 - `scripts/bag-check.mjs <folder> [products/<slug>]` checks the bag in a headless browser.
+- `scripts/a11y-check.mjs` checks keyboard focus in the bag and menu, the 404 page and font preloads.
+- `scripts/build-icons.mjs` turns `app/icon.svg` into `app/favicon.ico` and `app/apple-icon.png`; re-run after editing the SVG.
