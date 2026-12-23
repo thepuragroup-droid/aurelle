@@ -3,8 +3,8 @@
 import data from "../data/products.json" with { type: "json" };
 
 export const CATEGORIES = ["rings", "necklaces", "earrings", "bracelets"] as const;
-export const METALS = ["yellow", "rose", "white", "platinum"] as const;
-export const STONES = ["diamond", "pearl", "sapphire", "emerald", "opal", "none"] as const;
+export const METALS = ["yellow", "rose"] as const;
+export const STONES = ["clear", "pearl", "blue", "pink", "green", "iridescent", "none"] as const;
 export const SORTS = ["featured", "newest", "price-asc", "price-desc"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -133,17 +133,16 @@ export function metalVariants(p: Product): Product[] {
 }
 
 const METAL_LABELS: Record<Metal, string> = {
-  yellow: "18k Yellow Gold",
-  rose: "18k Rose Gold",
-  white: "18k White Gold",
-  platinum: "Platinum",
+  yellow: "Yellow Gold-Tone",
+  rose: "Rose Gold-Tone",
 };
 const STONE_LABELS: Record<Stone, string> = {
-  diamond: "Diamond",
-  pearl: "Pearl",
-  sapphire: "Sapphire",
-  emerald: "Emerald",
-  opal: "Opal",
+  clear: "Clear stone",
+  pearl: "Simulated pearl",
+  blue: "Blue stone",
+  pink: "Pink stone",
+  green: "Green stone",
+  iridescent: "Iridescent stone",
   none: "No stone",
 };
 const CATEGORY_LABELS: Record<Category, string> = {

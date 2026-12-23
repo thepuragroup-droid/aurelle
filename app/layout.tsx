@@ -4,8 +4,8 @@ import { BagProvider } from "@/components/bag";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aurelle — Fine Jewelry",
-  description: "Fine jewelry in recycled gold and traceable stones, made by hand.",
+  title: "Aurelle — Jewelry, Made by Hand",
+  description: "Gold-tone jewelry, made by hand.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

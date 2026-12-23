@@ -120,7 +120,7 @@ export default function CouturePage() {
             </span>
           </h2>
           <p className="mt-20 max-w-xl font-didone text-xl leading-relaxed md:text-2xl">
-            Twelve new pieces in warm 18k gold, each cast, set and polished in our atelier by the same pair of hands from
+            Twelve new pieces in warm gold, each cast, set and polished in our atelier by the same pair of hands from
             start to finish.
           </p>
         </Reveal>

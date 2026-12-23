@@ -12,21 +12,21 @@ import {
   relatedProducts,
 } from "../lib/products.ts";
 
-test("catalogue has exactly 150 products", () => {
-  assert.equal(getProducts().length, 150);
+test("catalogue has exactly 97 products", () => {
+  assert.equal(getProducts().length, 97);
 });
 
-test("category counts are rings 42, necklaces 38, earrings 36, bracelets 34", () => {
-  assert.equal(getCategory("rings").length, 42);
-  assert.equal(getCategory("necklaces").length, 38);
-  assert.equal(getCategory("earrings").length, 36);
-  assert.equal(getCategory("bracelets").length, 34);
+test("category counts are rings 26, necklaces 24, earrings 24, bracelets 23", () => {
+  assert.equal(getCategory("rings").length, 26);
+  assert.equal(getCategory("necklaces").length, 24);
+  assert.equal(getCategory("earrings").length, 24);
+  assert.equal(getCategory("bracelets").length, 23);
 });
 
 test("slugs and numbers are unique", () => {
   const all = getProducts();
-  assert.equal(new Set(all.map((p) => p.slug)).size, 150);
-  assert.equal(new Set(all.map((p) => p.no)).size, 150);
+  assert.equal(new Set(all.map((p) => p.slug)).size, 97);
+  assert.equal(new Set(all.map((p) => p.no)).size, 97);
 });
 
 test("every product points at its own photo", () => {
@@ -51,18 +51,18 @@ test("parseFilters drops unknown and malformed values", () => {
 });
 
 test("parseFilters keeps valid repeated values and numbers", () => {
-  assert.deepEqual(parseFilters(new URLSearchParams("metal=rose&metal=white&min=500")), {
-    metal: ["rose", "white"],
+  assert.deepEqual(parseFilters(new URLSearchParams("metal=rose&metal=yellow&metal=platinum&min=500")), {
+    metal: ["rose", "yellow"],
     min: 500,
   });
 });
 
 test("applyFilters narrows by category and metal", () => {
-  const out = applyFilters(getProducts(), { category: "rings", metal: ["platinum"] });
+  const out = applyFilters(getProducts(), { category: "rings", metal: ["rose"] });
   assert.ok(out.length > 0);
   for (const p of out) {
     assert.equal(p.category, "rings");
-    assert.equal(p.metal, "platinum");
+    assert.equal(p.metal, "rose");
   }
 });
 
@@ -87,7 +87,7 @@ test("relatedProducts returns 4 others from the same category", () => {
 
 test("every product has an image prompt that names its metal", () => {
   const bySlug = new Map(prompts.map((x: { slug: string; prompt: string }) => [x.slug, x.prompt]));
-  assert.equal(bySlug.size, 150);
+  assert.equal(bySlug.size, 97);
   for (const p of getProducts()) {
     const prompt = bySlug.get(p.slug);
     assert.ok(prompt, `missing prompt for ${p.slug}`);
@@ -106,8 +106,19 @@ test("metalVariants lists every metal of the same design, this one included, in 
   const p = getProduct("lumen-solitaire-rose")!;
   assert.deepEqual(
     metalVariants(p).map((v) => v.metal),
-    ["yellow", "rose", "white", "platinum"],
+    ["yellow", "rose"],
   );
-  const single = getProducts().find((x) => metalVariants(x).length === 2)!;
+  const single = getProducts().find((x) => metalVariants(x).length === 1)!;
   assert.ok(metalVariants(single).every((v) => v.name === single.name && v.category === single.category));
+});
+
+test("product copy only says gold-tone and simulated pearl, with no other metal or gemstone claims", () => {
+  for (const p of getProducts()) {
+    const copy = [p.name, p.type, p.description, ...p.details].join(" ");
+    assert.doesNotMatch(
+      copy,
+      /\d+\s*k\b|karat|carat|\bct\b|white gold|platinum|recycled|diamond|sapphire|emerald|\bopals?\b|(?<!simulated )pearl|gold(?!-tone)|fine jewel|akoya|freshwater|certif|origin/i,
+      p.slug,
+    );
+  }
 });

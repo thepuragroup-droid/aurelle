@@ -3,7 +3,7 @@ import { applyFilters, CATEGORIES, categoryLabel, getCategory, getProducts, type
 
 export const brand = {
   name: "Aurelle",
-  tagline: "Fine jewelry, made by hand",
+  tagline: "Jewelry, made by hand",
   founded: 1998,
   phone: "+1 800 287 3553",
 };
@@ -20,7 +20,7 @@ export type Collection = {
 const COLLECTION_COPY: Record<Category, { roman: string; image: string; blurb: string }> = {
   rings: { roman: "I", image: "/products/lumen-solitaire-yellow.jpg", blurb: "Solitaires, stacking bands and signet rings, sized by hand." },
   necklaces: { roman: "II", image: "/products/meridian-pendant-yellow.jpg", blurb: "Fine chains and pendants, cut to fall exactly where they should." },
-  earrings: { roman: "III", image: "/products/lune-pearl-drops-yellow.jpg", blurb: "Studs, hoops and drops for every day and the rare evening." },
+  earrings: { roman: "III", image: "/products/lune-drops-yellow.jpg", blurb: "Studs, hoops and drops for every day and the rare evening." },
   bracelets: { roman: "IV", image: "/products/ostra-toggle-bracelet-yellow.jpg", blurb: "Cuffs and tennis bracelets, finished to sit flat on the wrist." },
 };
 
@@ -40,8 +40,8 @@ export const featured: Product[] = applyFilters(getProducts(), {})
 export const newest: Product = applyFilters(getProducts(), { sort: "newest" })[0];
 
 export const promises = [
-  { title: "Recycled gold", body: "Every piece is cast in 100% recycled 18k gold or platinum." },
-  { title: "Traceable stones", body: "Diamonds and gems with a known origin, certified on request." },
+  { title: "Made in-house", body: "Every piece is carved, cast and polished in our own atelier." },
+  { title: "Set by hand", body: "Every stone is set and checked by hand in our atelier." },
   { title: "Kept for life", body: "Free cleaning, resizing and repair for as long as you own it." },
 ];
 

@@ -5,11 +5,11 @@ import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { collections, featured, formatPrice, newest, promises } from "@/lib/catalog";
-import { metalLabel, stoneLabel } from "@/lib/products";
+import { getProducts, metalLabel, stoneLabel } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Aurelle — Fine Jewelry in Recycled Gold",
-  description: "Fine jewelry in recycled 18k gold and traceable stones, finished by hand in our atelier.",
+  title: "Aurelle — Jewelry, Made by Hand",
+  description: "Gold-tone jewelry, finished by hand in our atelier.",
 };
 
 // Warm sand and bone, near-black ink, cedar as the one warm accent.
@@ -37,7 +37,7 @@ export default function HomePage() {
           every viewport. Ring sits at roughly x 20–61%, y 28–74% of hero-2.jpg.
         */}
         <div className="absolute left-1/2 top-1/2 aspect-[3/2] w-[max(100%,150svh,1020px)] -translate-x-[41%] -translate-y-1/2 md:-translate-x-1/2">
-          <Image src="/images/hero-2.jpg" alt="Gold cluster ring with pale pink stones on linen" fill priority sizes="150vw" className="anim-zoom object-cover" />
+          <Image src="/images/hero-2.jpg" alt="Gold-tone cluster ring with pale pink stones on linen" fill priority sizes="150vw" className="anim-zoom object-cover" />
         </div>
 
         <SiteHeader overlay />
@@ -67,12 +67,12 @@ export default function HomePage() {
         {/* headline lower-left */}
         <div className="absolute bottom-8 left-5 z-20 max-w-sm md:bottom-12 md:left-10">
           <h1 className="text-[clamp(1.9rem,3.2vw,2.8rem)] font-medium leading-[1.02] tracking-[-0.03em]">
-            Quiet gold,
+            Quiet shine,
             <br />
             made to be kept.
           </h1>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#1d1b18]/70">
-            Fine jewelry in recycled 18k gold and traceable stones, finished by hand in our atelier.
+            Gold-tone jewelry, finished by hand in our atelier.
           </p>
           <div className="mt-6">
             <Pill dark href="/shop">
@@ -105,7 +105,7 @@ export default function HomePage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#1d1b18]/50">(01) The house</p>
           <Reveal>
             <h2 className="font-garamond text-[clamp(2.4rem,5.4vw,5.2rem)] font-light leading-[1.02] tracking-[-0.02em]">
-              Jewelry made <em className="font-normal text-[#a8744a]">slowly,</em> in recycled gold, for the moments{" "}
+              Jewelry made <em className="font-normal text-[#a8744a]">slowly,</em> for the moments{" "}
               <em className="font-normal text-[#a8744a]">you mean to keep.</em>
             </h2>
             <div className="mt-14 grid gap-8 border-t border-[#1d1b18]/15 pt-8 sm:grid-cols-3">
@@ -128,7 +128,7 @@ export default function HomePage() {
               Shop by <em>piece</em>
             </h2>
             <Link href="/shop" className="text-[11px] font-medium uppercase tracking-[0.2em] underline-offset-4 hover:underline">
-              All 150 pieces
+              All {getProducts().length} pieces
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -159,7 +159,7 @@ export default function HomePage() {
 
       {/* ---------- Editorial ---------- */}
       <section className="relative h-[90svh] min-h-[560px] overflow-hidden">
-        <Image src="/images/editorial-hand.jpg" alt="Gold rings worn on a hand" fill sizes="100vw" className="object-cover" />
+        <Image src="/images/editorial-hand.jpg" alt="Gold-tone rings worn on a hand" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
         <div className="relative z-10 flex h-full max-w-7xl flex-col justify-end px-5 pb-16 text-[#f7f3ec] md:mx-auto md:px-10 md:pb-24">
           <Reveal className="max-w-2xl">
@@ -220,12 +220,12 @@ export default function HomePage() {
       <section className="bg-[#e6ddcf] px-5 py-28 md:px-10 md:py-36">
         <div className="mx-auto max-w-7xl">
           <h2 className="max-w-3xl font-garamond text-[clamp(2.4rem,5vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]">
-            From wax to gold, <em>in forty hours</em> of handwork.
+            From wax to finished piece, <em>in forty hours</em> of handwork.
           </h2>
           <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-6">
             {[
               ["Carved", "Each design starts as a model carved in wax at the bench.", "/images/craft-1.jpg"],
-              ["Cast", "Recycled 18k gold is poured and cooled, then cut from the tree.", "/images/craft-2.jpg"],
+              ["Cast", "Molten metal is poured and cooled, then cut from the tree.", "/images/craft-2.jpg"],
               ["Set & finished", "Stones are set under the loupe and every edge is polished by hand.", "/images/craft-3.jpg"],
             ].map(([t, b, img], i) => (
               <Reveal key={t} delay={i * 120}>

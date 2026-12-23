@@ -23,8 +23,6 @@ import {
 const SWATCH: Record<Metal, string> = {
   yellow: "#d8b46a",
   rose: "#d9a088",
-  white: "#dcdcda",
-  platinum: "#c6c8cb",
 };
 
 export function generateStaticParams() {
@@ -107,7 +105,7 @@ function ProductDetail({ p }: { p: Product }) {
                       }`}
                     >
                       <span className="size-5 rounded-full border border-black/10" style={{ background: SWATCH[v.metal] }} />
-                      {metalLabel(v.metal).replace("18k ", "")}
+                      {metalLabel(v.metal)}
                     </Link>
                   </li>
                 ))}
@@ -134,8 +132,8 @@ function ProductDetail({ p }: { p: Product }) {
 
           <div className="mt-10 border-b border-[#1d1b18]/12">
             <Disclosure title="Materials & care">
-              Cast in 100% recycled {p.metal === "platinum" ? "platinum" : "18k gold"}
-              {p.stone !== "none" ? `, set with ${stoneLabel(p.stone).toLowerCase()}s of known origin` : ""}. Store it on its own in
+              Finished in {metalLabel(p.metal).toLowerCase()}
+              {p.stone !== "none" ? `, with ${stoneLabel(p.stone).toLowerCase()}s set by hand` : ""}. Store it on its own in
               the pouch it arrives in, and bring it back to us any time for a free clean and polish.
             </Disclosure>
             <Disclosure title="Shipping & returns">

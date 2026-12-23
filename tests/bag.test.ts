@@ -17,8 +17,8 @@ test("the same product in another size is a separate line", () => {
 });
 
 test("a product without sizes uses a null size", () => {
-  const lines = addLine([], "halo-diamond-studs-white", null);
-  assert.deepEqual(lines, [{ slug: "halo-diamond-studs-white", size: null, qty: 1 }]);
+  const lines = addLine([], "halo-solitaire-studs-yellow", null);
+  assert.deepEqual(lines, [{ slug: "halo-solitaire-studs-yellow", size: null, qty: 1 }]);
 });
 
 test("setQty to zero removes the line", () => {
